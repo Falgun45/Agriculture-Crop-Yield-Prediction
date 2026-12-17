@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CropYield — Login</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        :root {
+            --forest-deep: #16342A;
+            --forest: #2F6B4F;
+            --forest-soft: #3F7D5C;
+            --wheat-gold: #D9A62E;
+            --wheat-light: #F2E9C9;
+            --parchment: #FBF7ED;
+            --soil: #3E2E22;
+            --soil-soft: #6B5A48;
+            --line: #DDD3B8;
+            --danger: #B5502F;
+            --success: #2F6B4F;
+            --shadow: 0 20px 50px -20px rgba(22, 52, 42, 0.35);
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--soil);
+            color: var(--soil);
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .login-shell {
+
+            width: 100%;
+            max-width: 1150px;
+
+            display: grid;
+
+            grid-template-columns: 1.05fr 1fr;
+
+            background: var(--parchment);
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            box-shadow: var(--shadow);
+
+            min-height: 640px;
+        }
+
+
+        /* ================= LEFT SIDE ================= */
+
+        .login-visual {
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(22, 52, 42, 0.15),
+                    rgba(22, 52, 42, 0.72)
+                ),
+                repeating-linear-gradient(
+                    180deg,
+                    var(--forest) 0px,
+                    var(--forest) 2px,
+                    var(--forest-deep) 2px,
+                    var(--forest-deep) 46px
+                );
+
+            padding: 52px 44px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            overflow: hidden;
+        }
+
+
+        .login-visual::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                repeating-linear-gradient(
+                    100deg,
+                    transparent 0 64px,
+                    rgba(255, 255, 255, 0.035) 64px 66px
+                );
+        }
+
+
+        /* ================= BRAND ================= */
+
+        .brandmark {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .mark {
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 10px;
+
+            background: var(--wheat-gold);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .mark svg {
+
+            width: 23px;
+            height: 23px;
+        }
+
+
+        .brandmark span {
+
+            color: var(--parchment);
+
+            font-size: 18px;
+
+            font-weight: 600;
+        }
+
+
+        /* ================= LEFT CONTENT ================= */
+
+        .field-copy {
+
+            position: relative;
+
+            z-index: 2;
+
+            color: var(--parchment);
+
+            max-width: 400px;
+        }
+
+
+        .eyebrow {
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 11px;
+
+            letter-spacing: 0.14em;
+
+            text-transform: uppercase;
+
+            color: var(--wheat-gold);
+
+            margin-bottom: 16px;
+
+            display: block;
+        }
+
+
+        .field-copy h1 {
+
+            font-family: 'Fraunces', serif;
+
+            font-size: 38px;
+
+            line-height: 1.12;
+
+            font-weight: 600;
+
+            margin-bottom: 18px;
+        }
+
+
+        .field-copy p {
+
+            font-size: 14.5px;
+
+            line-height: 1.7;
+
+            color: rgba(251, 247, 237, 0.78);
+        }
+
+
+        /* ================= WHEAT ================= */
+
+        .stalks {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            gap: 18px;
+
+            height: 150px;
+        }
+
+
+        .stalk {
+
+            transform-origin: bottom center;
+
+            animation:
+                grow 1.4s cubic-bezier(.2, .9, .25, 1) backwards;
+        }
+
+
+        .stalk:nth-child(1) {
+            animation-delay: .05s;
+        }
+
+
+        .stalk:nth-child(2) {
+            animation-delay: .18s;
+        }
+
+
+        .stalk:nth-child(3) {
+            animation-delay: .1s;
+        }
+
+
+        .stalk:nth-child(4) {
+            animation-delay: .28s;
+        }
+
+
+        .stalk:nth-child(5) {
+            animation-delay: .15s;
+        }
+
+
+        @keyframes grow {
+
+            from {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+
+        /* ================= RIGHT SIDE ================= */
+
+        .login-form-side {
+
+            padding: 56px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .tag {
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 11px;
+
+            letter-spacing: .14em;
+
+            text-transform: uppercase;
+
+            color: var(--forest-soft);
+
+            margin-bottom: 10px;
+        }
+
+
+        .login-form-side h2 {
+
+            font-family: 'Fraunces', serif;
+
+            font-size: 30px;
+
+            font-weight: 600;
+
+            color: var(--soil);
+
+            margin-bottom: 8px;
+        }
+
+
+        .sub {
+
+            font-size: 14px;
+
+            color: var(--soil-soft);
+
+            margin-bottom: 32px;
+
+            line-height: 1.5;
+        }
+
+
+        /* ================= INPUT ================= */
+
+        .field {
+
+            margin-bottom: 20px;
+        }
+
+
+        .field label {
+
+            display: block;
+
+            font-size: 12.5px;
+
+            font-weight: 600;
+
+            color: var(--soil);
+
+            margin-bottom: 7px;
+        }
+
+
+        .field input {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1.5px solid var(--line);
+
+            border-radius: 10px;
+
+            background: #fff;
+
+            font-family: 'Inter', sans-serif;
+
+            font-size: 14px;
+
+            color: var(--soil);
+
+            outline: none;
+
+            transition: .15s ease;
+        }
+
+
+        .field input:focus {
+
+            border-color: var(--forest);
+
+            box-shadow:
+                0 0 0 3px rgba(47, 107, 79, 0.15);
+        }
+
+
+        .field input::placeholder {
+
+            color: #B7AD93;
+        }
+
+
+        /* ================= OPTIONS ================= */
+
+        .row-between {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 26px;
+        }
+
+
+        .checkbox-line {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 13px;
+
+            color: var(--soil-soft);
+        }
+
+
+        .checkbox-line input {
+
+            accent-color: var(--forest);
+        }
+
+
+        .link {
+
+            font-size: 13px;
+
+            color: var(--forest);
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+
+        .link:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .btn-primary {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            background: var(--forest-deep);
+
+            color: var(--wheat-light);
+
+            font-family: 'Inter', sans-serif;
+
+            font-weight: 600;
+
+            font-size: 14.5px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            transition: .18s ease;
+        }
+
+
+        .btn-primary:hover {
+
+            background: var(--forest);
+        }
+
+
+        .btn-primary:active {
+
+            transform: scale(.99);
+        }
+
+
+        .btn-primary:disabled {
+
+            opacity: 0.7;
+
+            cursor: not-allowed;
+        }
+
+
+        /* ================= REGISTER ================= */
+
+        .register-note {
+
+            margin-top: 28px;
+
+            text-align: center;
+
+            font-size: 12.5px;
+
+            color: var(--soil-soft);
+        }
+
+
+        .register-note a {
+
+            color: var(--forest);
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+
+        .register-note a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* ==================================================
+           CROPHYIELD NOTIFICATION
+        ================================================== */
+
+        .notification {
+
+            position: fixed;
+
+            top: 25px;
+
+            right: 25px;
+
+            min-width: 320px;
+
+            max-width: 390px;
+
+            padding: 16px 18px;
+
+            border-radius: 14px;
+
+            background: var(--parchment);
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.25);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            z-index: 9999;
+
+            transform: translateX(120%);
+
+            opacity: 0;
+
+            transition:
+                transform .35s ease,
+                opacity .35s ease;
+        }
+
+
+        .notification.show {
+
+            transform: translateX(0);
+
+            opacity: 1;
+        }
+
+
+        .notification-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            font-size: 18px;
+
+            font-weight: 700;
+        }
+
+
+        .notification.success {
+
+            border-left: 5px solid var(--success);
+        }
+
+
+        .notification.success .notification-icon {
+
+            background: rgba(47, 107, 79, 0.12);
+
+            color: var(--success);
+        }
+
+
+        .notification.error {
+
+            border-left: 5px solid var(--danger);
+        }
+
+
+        .notification.error .notification-icon {
+
+            background: rgba(181, 80, 47, 0.12);
+
+            color: var(--danger);
+        }
+
+
+        .notification-content {
+
+            flex: 1;
+        }
+
+
+        .notification-title {
+
+            font-family: 'Fraunces', serif;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            color: var(--soil);
+
+            margin-bottom: 3px;
+        }
+
+
+        .notification-message {
+
+            font-size: 12.5px;
+
+            line-height: 1.4;
+
+            color: var(--soil-soft);
+        }
+
+
+        .notification-close {
+
+            background: none;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            color: var(--soil-soft);
+
+            padding: 3px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 850px) {
+
+            .login-shell {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .login-visual {
+
+                min-height: 300px;
+
+                padding: 35px;
+            }
+
+
+            .login-form-side {
+
+                padding: 40px 30px;
+            }
+
+
+            .field-copy h1 {
+
+                font-size: 30px;
+            }
+
+
+            .notification {
+
+                left: 20px;
+
+                right: 20px;
+
+                top: 20px;
+
+                min-width: auto;
+
+                max-width: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         CROPHYIELD NOTIFICATION
+    ================================================== -->
+
+    <div
+        id="notification"
+        class="notification"
+    >
+
+        <div
+            id="notificationIcon"
+            class="notification-icon"
+        >
+        </div>
+
+
+        <div class="notification-content">
+
+            <div
+                id="notificationTitle"
+                class="notification-title"
+            >
+            </div>
+
+
+            <div
+                id="notificationMessage"
+                class="notification-message"
+            >
+            </div>
+
+        </div>
+
+
+        <button
+            class="notification-close"
+            onclick="hideNotification()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+
+    <div class="login-shell">
+
+
+        <!-- ================= LEFT ================= -->
+
+        <div class="login-visual">
+
+
+            <!-- Brand -->
+
+            <div class="brandmark">
+
+                <div class="mark">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                    >
+
+                        <path
+                            d="M12 22C12 22 5 18.5 5 11C5 6 8 3 12 2C16 3 19 6 19 11C19 18.5 12 22 12 22Z"
+                            fill="#16342A"
+                        />
+
+                        <path
+                            d="M12 22V11"
+                            stroke="#16342A"
+                            stroke-width="1.4"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <span>
+                    CropYield
+                </span>
+
+            </div>
+
+
+
+            <!-- Main Text -->
+
+            <div class="field-copy">
+
+                <span class="eyebrow">
+                    Agriculture Intelligence
+                </span>
+
+
+                <h1>
+                    Predict crop yield with data.
+                </h1>
+
+
+                <p>
+                    Use agricultural data and machine learning
+                    to estimate crop yield and support
+                    better farming decisions.
+                </p>
+
+            </div>
+
+
+
+            <!-- Wheat -->
+
+            <div class="stalks">
+
+
+                <svg
+                    class="stalk"
+                    width="18"
+                    height="90"
+                    viewBox="0 0 18 90"
+                >
+
+                    <path
+                        d="M9 90V20"
+                        stroke="#D9A62E"
+                        stroke-width="2.5"
+                    />
+
+                    <ellipse
+                        cx="9"
+                        cy="14"
+                        rx="8"
+                        ry="15"
+                        fill="#D9A62E"
+                    />
+
+                </svg>
+
+
+
+                <svg
+                    class="stalk"
+                    width="18"
+                    height="120"
+                    viewBox="0 0 18 120"
+                >
+
+                    <path
+                        d="M9 120V26"
+                        stroke="#F2E9C9"
+                        stroke-width="2.5"
+                    />
+
+                    <ellipse
+                        cx="9"
+                        cy="18"
+                        rx="9"
+                        ry="19"
+                        fill="#F2E9C9"
+                    />
+
+                </svg>
+
+
+
+                <svg
+                    class="stalk"
+                    width="18"
+                    height="70"
+                    viewBox="0 0 18 70"
+                >
+
+                    <path
+                        d="M9 70V16"
+                        stroke="#D9A62E"
+                        stroke-width="2.5"
+                    />
+
+                    <ellipse
+                        cx="9"
+                        cy="11"
+                        rx="7"
+                        ry="12"
+                        fill="#D9A62E"
+                    />
+
+                </svg>
+
+
+
+                <svg
+                    class="stalk"
+                    width="18"
+                    height="135"
+                    viewBox="0 0 18 135"
+                >
+
+                    <path
+                        d="M9 135V30"
+                        stroke="#F2E9C9"
+                        stroke-width="2.5"
+                    />
+
+                    <ellipse
+                        cx="9"
+                        cy="20"
+                        rx="9.5"
+                        ry="21"
+                        fill="#F2E9C9"
+                    />
+
+                </svg>
+
+
+
+                <svg
+                    class="stalk"
+                    width="18"
+                    height="95"
+                    viewBox="0 0 18 95"
+                >
+
+                    <path
+                        d="M9 95V22"
+                        stroke="#D9A62E"
+                        stroke-width="2.5"
+                    />
+
+                    <ellipse
+                        cx="9"
+                        cy="15"
+                        rx="8"
+                        ry="16"
+                        fill="#D9A62E"
+                    />
+
+                </svg>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= RIGHT ================= -->
+
+        <div class="login-form-side">
+
+
+            <span class="tag">
+                Welcome back
+            </span>
+
+
+            <h2>
+                Sign in to CropYield
+            </h2>
+
+
+            <p class="sub">
+                Sign in to access crop yield prediction
+                and your agricultural data.
+            </p>
+
+
+
+            <!-- Username -->
+
+            <div class="field">
+
+                <label>
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                >
+
+            </div>
+
+
+
+            <!-- Password -->
+
+            <div class="field">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                >
+
+            </div>
+
+
+
+            <!-- Options -->
+
+            <div class="row-between">
+
+                <label class="checkbox-line">
+
+                    <input
+                        type="checkbox"
+                        id="rememberMe"
+                    >
+
+                    Remember me
+
+                </label>
+
+
+                <a
+                    href="#"
+                    class="link"
+                    onclick="showNotification('info', 'Coming soon', 'Password recovery will be available soon.'); return false;"
+                >
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+
+            <!-- Login -->
+
+            <button
+                class="btn-primary"
+                id="loginButton"
+                onclick="loginUser()"
+            >
+
+                <span id="loginButtonText">
+                    Sign In
+                </span>
+
+
+                <svg
+                    id="loginArrow"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                >
+
+                    <path
+                        d="M5 12H19M19 12L13 6M19 12L13 18"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+            </button>
+
+
+
+            <!-- Register -->
+
+            <p class="register-note">
+
+                Don't have an account?
+
+                <a href="register.html">
+                    Create an account
+                </a>
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+async function loginUser() {
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    // Validation
+    if (!username || !password) {
+        alert("Please enter username and password.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:3000/api/auth/login",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        console.log("Login response:", result);
+
+        if (!response.ok || !result.success) {
+
+            alert(
+                result.message ||
+                "Invalid username or password."
+            );
+
+            return;
+        }
+
+        // =========================
+        // SAVE LOGIN INFORMATION
+        // =========================
+
+        localStorage.setItem(
+            "cropYieldToken",
+            result.data.token
+        );
+
+        localStorage.setItem(
+            "cropYieldUser",
+            JSON.stringify(result.data.user)
+        );
+
+        // =========================
+        // REDIRECT
+        // =========================
+
+        window.location.href = "dashboard.html";
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        alert(
+            "Unable to connect to the server. Please make sure the backend is running."
+        );
+    }
+}
+
+</script>
+
+</body>
+
+</html>

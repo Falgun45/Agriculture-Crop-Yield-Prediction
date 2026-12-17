@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CropYield — Prediction History</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        :root {
+            --forest-deep: #16342A;
+            --forest-dark: #102C22;
+            --forest: #2F6B4F;
+            --forest-soft: #3F7D5C;
+
+            --wheat-gold: #D9A62E;
+            --wheat-light: #F2E9C9;
+
+            --parchment: #FBF7ED;
+
+            --soil: #3E2E22;
+            --soil-soft: #6B5A48;
+
+            --line: #DDD3B8;
+
+            --white: #FFFFFF;
+
+            --danger: #B5502F;
+
+            --field-green: #EAF2E7;
+            --field-green-dark: #DCEAD9;
+
+            --cream: #F8F3E5;
+
+            --shadow:
+                0 12px 35px rgba(22, 52, 42, 0.10);
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--soil);
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(244, 248, 239, 0.94),
+                    rgba(231, 239, 220, 0.96)
+                ),
+                repeating-linear-gradient(
+                    165deg,
+                    rgba(47, 107, 79, 0.08) 0px,
+                    rgba(47, 107, 79, 0.08) 3px,
+                    transparent 3px,
+                    transparent 55px
+                );
+
+            position: relative;
+        }
+
+
+        body::before {
+            content: "🌾";
+
+            position: fixed;
+
+            right: 35px;
+            bottom: 20px;
+
+            font-size: 180px;
+
+            opacity: 0.055;
+
+            transform: rotate(-8deg);
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        body::after {
+            content: "";
+
+            position: fixed;
+
+            left: 230px;
+            right: 0;
+            bottom: 0;
+
+            height: 180px;
+
+            background:
+                repeating-linear-gradient(
+                    165deg,
+                    transparent 0px,
+                    transparent 34px,
+                    rgba(47, 107, 79, 0.08) 35px,
+                    transparent 37px
+                );
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar {
+            height: 78px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--forest-dark),
+                    var(--forest-deep) 55%,
+                    #285B44
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 34px;
+
+            color: white;
+
+            position: relative;
+
+            z-index: 20;
+
+            border-bottom: 3px solid var(--wheat-gold);
+
+            box-shadow:
+                0 4px 18px rgba(16, 44, 34, 0.16);
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: var(--wheat-gold);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 5px 15px rgba(217, 166, 46, 0.25);
+        }
+
+
+        .brand-icon i {
+            font-size: 21px;
+            color: var(--forest-deep);
+        }
+
+
+        .brand-name {
+            font-family: 'Fraunces', serif;
+
+            font-size: 21px;
+
+            font-weight: 600;
+
+            letter-spacing: -.02em;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           USER
+        ===================================================== */
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .welcome {
+            text-align: right;
+        }
+
+
+        .welcome-small {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 9px;
+
+            color: #BFD0C5;
+
+            text-transform: uppercase;
+
+            letter-spacing: .10em;
+
+            margin-bottom: 2px;
+        }
+
+
+        .welcome-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+        }
+
+
+        .user-avatar {
+            width: 39px;
+            height: 39px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--wheat-gold),
+                    #E9C75B
+                );
+
+            color: var(--forest-deep);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            border: 2px solid rgba(255,255,255,.22);
+
+            box-shadow:
+                0 4px 12px rgba(0,0,0,.15);
+        }
+
+
+        /* =====================================================
+           DASHBOARD
+        ===================================================== */
+
+        .dashboard {
+            display: flex;
+
+            min-height:
+                calc(100vh - 78px);
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        /* =====================================================
+           SIDEBAR — SAME STYLE
+        ===================================================== */
+
+        .sidebar {
+            width: 260px;
+
+            flex-shrink: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #16342A 0%,
+                    #102C22 100%
+                );
+
+            padding: 28px 17px;
+
+            position: relative;
+
+            z-index: 10;
+
+            box-shadow:
+                5px 0 25px rgba(16,44,34,.10);
+        }
+
+
+        .menu-title {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 9px;
+
+            letter-spacing: .13em;
+
+            text-transform: uppercase;
+
+            color: #8FA99A;
+
+            padding: 0 12px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .menu-title.main-menu {
+            margin-top: 25px;
+        }
+
+
+        .menu-item {
+            width: 100%;
+
+            border: none;
+
+            background: transparent;
+
+            padding: 11px 12px;
+
+            border-radius: 11px;
+
+            margin-bottom: 5px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            color: #BFD0C5;
+
+            font-family: 'Inter', sans-serif;
+
+            font-size: 12px;
+
+            font-weight: 500;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            transition:
+                background .2s ease,
+                color .2s ease,
+                transform .2s ease;
+        }
+
+
+        .menu-icon {
+            width: 32px;
+            height: 32px;
+
+            border-radius: 9px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,.055);
+
+            color: #AFC5B8;
+
+            font-size: 13px;
+
+            flex-shrink: 0;
+
+            transition: .2s ease;
+        }
+
+
+        .menu-item:hover {
+            background:
+                rgba(255,255,255,.075);
+
+            color: white;
+
+            transform:
+                translateX(4px);
+        }
+
+
+        .menu-item:hover .menu-icon {
+            background:
+                rgba(217,166,46,.16);
+
+            color:
+                var(--wheat-gold);
+        }
+
+
+        /* ACTIVE */
+        .menu-item.active {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(217,166,46,.18),
+                    rgba(217,166,46,.07)
+                );
+
+            color:
+                var(--wheat-gold);
+
+            border-left:
+                3px solid var(--wheat-gold);
+
+            padding-left: 9px;
+
+            box-shadow:
+                inset 0 0 20px rgba(217,166,46,.035);
+        }
+
+
+        .menu-item.active .menu-icon {
+            background:
+                var(--wheat-gold);
+
+            color:
+                var(--forest-deep);
+
+            box-shadow:
+                0 4px 12px rgba(217,166,46,.20);
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main {
+            flex: 1;
+
+            padding: 38px 45px;
+
+            overflow-y: auto;
+
+            position: relative;
+
+            background:
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(217, 166, 46, 0.10),
+                    transparent 240px
+                ),
+                radial-gradient(
+                    circle at 10% 90%,
+                    rgba(47, 107, 79, 0.08),
+                    transparent 260px
+                );
+        }
+
+
+        /* =====================================================
+           PAGE HEADING
+        ===================================================== */
+
+        .page-heading {
+            margin-bottom: 28px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .14em;
+
+            color: var(--forest-soft);
+
+            margin-bottom: 8px;
+        }
+
+
+        .page-heading h1 {
+            font-family: 'Fraunces', serif;
+
+            font-size: 34px;
+
+            font-weight: 600;
+
+            color: var(--soil);
+
+            margin-bottom: 7px;
+        }
+
+
+        .page-heading p {
+            font-size: 14px;
+
+            color: var(--soil-soft);
+
+            max-width: 700px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           HISTORY CARD
+        ===================================================== */
+
+        .history-card {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 1200px;
+
+            padding: 0;
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #FDFBF4 0%,
+                    #F4F1E4 48%,
+                    #EAF1E7 100%
+                );
+
+            border: 1px solid rgba(191, 196, 165, .75);
+
+            box-shadow:
+                0 25px 55px rgba(22, 52, 42, .13),
+                0 5px 14px rgba(22, 52, 42, .06);
+        }
+
+
+        .farm-strip {
+            height: 8px;
+
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    var(--forest-deep) 0px,
+                    var(--forest-deep) 70px,
+                    var(--forest) 70px,
+                    var(--forest) 135px,
+                    var(--wheat-gold) 135px,
+                    var(--wheat-gold) 180px,
+                    var(--forest-soft) 180px,
+                    var(--forest-soft) 245px
+                );
+        }
+
+
+        .history-inner {
+            padding: 30px;
+        }
+
+
+        /* =====================================================
+           HISTORY HEADER
+        ===================================================== */
+
+        .history-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding-bottom: 23px;
+
+            border-bottom: 1px solid rgba(221,211,184,.8);
+
+            margin-bottom: 22px;
+
+            gap: 20px;
+        }
+
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--forest-deep),
+                    var(--forest)
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 20px;
+            color: white;
+
+            box-shadow:
+                0 8px 18px rgba(22,52,42,.16);
+        }
+
+
+        .history-header h2 {
+            font-family: 'Fraunces', serif;
+
+            font-size: 25px;
+
+            font-weight: 600;
+
+            color: var(--soil);
+        }
+
+
+        .history-header p {
+            font-size: 11px;
+
+            color: var(--soil-soft);
+
+            margin-top: 4px;
+        }
+
+
+        .history-count {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 10px;
+
+            color: var(--forest);
+
+            background: rgba(234,242,231,.9);
+
+            border: 1px solid #C9DEC9;
+
+            padding: 8px 13px;
+
+            border-radius: 20px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           STATS
+        ===================================================== */
+
+        .history-stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .stat-card {
+            padding: 16px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,.72);
+
+            border: 1px solid rgba(221,211,184,.9);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            transition: .2s ease;
+        }
+
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(22,52,42,.07);
+        }
+
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 11px;
+
+            background: var(--field-green);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+        }
+
+
+        .stat-label {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 8px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .08em;
+
+            color: #958873;
+
+            margin-bottom: 4px;
+        }
+
+
+        .stat-value {
+            font-family: 'Fraunces', serif;
+
+            font-size: 22px;
+
+            font-weight: 600;
+
+            color: var(--forest-deep);
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+        ===================================================== */
+
+        .history-toolbar {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 16px;
+
+            padding: 14px;
+
+            border-radius: 13px;
+
+            background: rgba(255,255,255,.55);
+
+            border: 1px solid rgba(221,211,184,.8);
+        }
+
+
+        .search-box {
+            flex: 1;
+
+            max-width: 420px;
+
+            position: relative;
+        }
+
+
+        .search-box span {
+            position: absolute;
+
+            left: 13px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 14px;
+
+            opacity: .65;
+        }
+
+
+        .search-box input {
+            width: 100%;
+
+            padding: 11px 14px 11px 38px;
+
+            border: 1px solid var(--line);
+
+            border-radius: 9px;
+
+            outline: none;
+
+            background: white;
+
+            font-family: 'Inter', sans-serif;
+
+            font-size: 12px;
+
+            color: var(--soil);
+        }
+
+
+        .search-box input:focus {
+            border-color: var(--forest);
+
+            box-shadow:
+                0 0 0 3px rgba(47,107,79,.08);
+        }
+
+
+        .filter-select {
+            padding: 11px 35px 11px 12px;
+
+            border: 1px solid var(--line);
+
+            border-radius: 9px;
+
+            background: white;
+
+            color: var(--soil);
+
+            font-family: 'Inter', sans-serif;
+
+            font-size: 12px;
+
+            outline: none;
+
+            cursor: pointer;
+        }
+
+
+        .filter-select:focus {
+            border-color: var(--forest);
+        }
+
+
+        .new-prediction-btn {
+            border: none;
+
+            background: var(--forest-deep);
+
+            color: white;
+
+            padding: 11px 16px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            transition: .2s;
+
+            white-space: nowrap;
+        }
+
+
+        .new-prediction-btn:hover {
+            background: var(--forest);
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table-wrapper {
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(221,211,184,.95);
+
+            background: rgba(255,255,255,.7);
+        }
+
+
+        .history-table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+        }
+
+
+        .history-table thead {
+            background: var(--forest-deep);
+
+            color: white;
+        }
+
+
+        .history-table th {
+            padding: 14px 15px;
+
+            text-align: left;
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 8px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .08em;
+
+            font-weight: 500;
+
+            white-space: nowrap;
+        }
+
+
+        .history-table tbody tr {
+            border-bottom: 1px solid #E8E2D3;
+
+            transition: .18s;
+
+            background: rgba(255,255,255,.55);
+        }
+
+
+        .history-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+
+        .history-table tbody tr:hover {
+            background: #F4F7EF;
+        }
+
+
+        .history-table td {
+            padding: 15px;
+
+            font-size: 11px;
+
+            color: var(--soil);
+
+            vertical-align: middle;
+        }
+
+
+        .crop-cell {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-width: 140px;
+        }
+
+
+        .crop-icon {
+            width: 34px;
+            height: 34px;
+
+            border-radius: 10px;
+
+            background: var(--field-green);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+
+            border: 1px solid #D6E4D2;
+        }
+
+
+        .crop-name {
+            font-weight: 600;
+
+            color: var(--forest-deep);
+
+            margin-bottom: 3px;
+        }
+
+
+        .crop-sub {
+            font-size: 9px;
+
+            color: #958873;
+
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+
+        .yield-cell {
+            font-family: 'Fraunces', serif;
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            color: var(--forest-deep);
+
+            white-space: nowrap;
+        }
+
+
+        .yield-small {
+            font-family: 'Inter', sans-serif;
+
+            font-size: 8px;
+
+            color: #958873;
+
+            margin-left: 3px;
+        }
+
+
+        .info-main {
+            font-size: 11px;
+
+            font-weight: 600;
+
+            color: var(--soil);
+        }
+
+
+        .outlook-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 7px 10px;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        .outlook-badge::before {
+            content: "";
+
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+        }
+
+
+        .outlook-badge.good {
+            background: #EAF5EA;
+
+            color: #2D6743;
+
+            border: 1px solid #CDE2D0;
+        }
+
+
+        .outlook-badge.good::before {
+            background: #3F8A58;
+        }
+
+
+        .outlook-badge.moderate {
+            background: #FFF6DC;
+
+            color: #967115;
+
+            border: 1px solid #E9DCA9;
+        }
+
+
+        .outlook-badge.moderate::before {
+            background: #D09A20;
+        }
+
+
+        .outlook-badge.low {
+            background: #FFF0EC;
+
+            color: #A6462B;
+
+            border: 1px solid #E8C9BF;
+        }
+
+
+        .outlook-badge.low::before {
+            background: #B5502F;
+        }
+
+
+        .view-btn {
+            border: 1px solid #C9D8C9;
+
+            background: #F4F8F1;
+
+            color: var(--forest);
+
+            padding: 7px 11px;
+
+            border-radius: 7px;
+
+            font-size: 9px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+
+        .view-btn:hover {
+            background: var(--forest);
+
+            color: white;
+
+            border-color: var(--forest);
+        }
+
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading-state {
+            padding: 55px 20px;
+
+            text-align: center;
+
+            color: var(--soil-soft);
+        }
+
+
+        .loading-spinner {
+            width: 28px;
+            height: 28px;
+
+            border: 3px solid #DCE6D9;
+
+            border-top-color: var(--forest);
+
+            border-radius: 50%;
+
+            animation: spin .7s linear infinite;
+
+            margin: 0 auto 14px;
+        }
+
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        .loading-state p {
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+            display: none;
+
+            padding: 60px 25px;
+
+            text-align: center;
+        }
+
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+
+            border-radius: 20px;
+
+            background: var(--field-green);
+
+            border: 1px solid #D5E5D5;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+
+            margin: 0 auto 15px;
+        }
+
+
+        .empty-state h3 {
+            font-family: 'Fraunces', serif;
+
+            font-size: 22px;
+
+            color: var(--soil);
+
+            margin-bottom: 7px;
+        }
+
+
+        .empty-state p {
+            font-size: 11px;
+
+            color: var(--soil-soft);
+
+            max-width: 420px;
+
+            margin: 0 auto 18px;
+
+            line-height: 1.6;
+        }
+
+
+        .no-results {
+            display: none;
+
+            padding: 40px 20px;
+
+            text-align: center;
+
+            color: var(--soil-soft);
+
+            font-size: 11px;
+        }
+
+
+        .error-message {
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 13px 15px;
+
+            background: #FFF2ED;
+
+            border: 1px solid #E8C8BC;
+
+            border-left: 4px solid var(--danger);
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+            color: var(--danger);
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal-overlay {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(22,52,42,.48);
+
+            backdrop-filter: blur(5px);
+
+            z-index: 100;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+
+        .modal {
+            width: 100%;
+
+            max-width: 650px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #FDFBF4,
+                    #F0F4EB
+                );
+
+            border: 1px solid rgba(221,211,184,.9);
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 30px 80px rgba(22,52,42,.25);
+
+            animation: modalAppear .25s ease;
+        }
+
+
+        @keyframes modalAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(15px)
+                    scale(.98);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        .modal-header {
+            background: var(--forest-deep);
+
+            color: white;
+
+            padding: 20px 23px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-radius: 20px 20px 0 0;
+        }
+
+
+        .modal-header h3 {
+            font-family: 'Fraunces', serif;
+
+            font-size: 21px;
+
+            font-weight: 500;
+        }
+
+
+        .modal-close {
+            width: 30px;
+            height: 30px;
+
+            border-radius: 8px;
+
+            border: 1px solid rgba(255,255,255,.2);
+
+            background: rgba(255,255,255,.08);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 17px;
+        }
+
+
+        .modal-close:hover {
+            background: rgba(255,255,255,.16);
+        }
+
+
+        .modal-content {
+            padding: 23px;
+        }
+
+
+        .modal-summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 11px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .modal-item {
+            padding: 13px;
+
+            background: white;
+
+            border: 1px solid #E5E2D5;
+
+            border-radius: 10px;
+        }
+
+
+        .modal-label {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 8px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .07em;
+
+            color: #958873;
+
+            margin-bottom: 5px;
+        }
+
+
+        .modal-value {
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: var(--soil);
+        }
+
+
+        .modal-yield {
+            text-align: center;
+
+            padding: 20px;
+
+            border-radius: 14px;
+
+            background: #EEF6EC;
+
+            border: 1px solid #D5E5D5;
+
+            margin-bottom: 16px;
+        }
+
+
+        .modal-yield-label {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 8px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .1em;
+
+            color: var(--soil-soft);
+
+            margin-bottom: 5px;
+        }
+
+
+        .modal-yield-value {
+            font-family: 'Fraunces', serif;
+
+            font-size: 40px;
+
+            font-weight: 600;
+
+            color: var(--forest-deep);
+        }
+
+
+        .modal-outlook {
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: white;
+
+            border: 1px solid #E5E2D5;
+        }
+
+
+        .modal-outlook-title {
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .08em;
+
+            color: var(--forest);
+
+            margin-bottom: 8px;
+        }
+
+
+        .modal-outlook-text {
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            color: var(--soil-soft);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1050px) {
+
+            .main {
+                padding: 30px;
+            }
+
+            .history-inner {
+                padding: 23px;
+            }
+        }
+
+
+        @media (max-width: 850px) {
+
+            .history-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .history-toolbar {
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                max-width: none;
+
+                width: 100%;
+
+                flex-basis: 100%;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+
+
+        @media (max-width: 750px) {
+
+            .topbar {
+                height: 70px;
+
+                padding: 0 17px;
+            }
+
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+
+            .welcome {
+                display: none;
+            }
+
+
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+            }
+
+
+            .dashboard {
+                display: block;
+
+                min-height:
+                    calc(100vh - 70px);
+            }
+
+
+            .sidebar {
+                width: 100%;
+
+                padding: 10px;
+
+                border-bottom:
+                    1px solid rgba(255,255,255,.08);
+
+                overflow-x: auto;
+
+                white-space: nowrap;
+            }
+
+
+            .menu-title,
+            .menu-title.main-menu {
+                display: none;
+            }
+
+
+            .menu-item {
+                display: inline-flex;
+
+                width: auto;
+
+                margin-right: 4px;
+
+                margin-bottom: 0;
+
+                padding: 7px 9px;
+
+                vertical-align: middle;
+            }
+
+
+            .menu-item span:last-child {
+                display: none;
+            }
+
+
+            .menu-icon {
+                width: 34px;
+                height: 34px;
+            }
+
+
+            .menu-item.active {
+                border-left: none;
+
+                border-bottom:
+                    3px solid var(--wheat-gold);
+
+                padding-left: 9px;
+            }
+
+
+            .main {
+                padding: 25px 18px;
+            }
+
+
+            .history-inner {
+                padding: 18px;
+            }
+
+
+            .history-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .history-count {
+                align-self: flex-start;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .page-heading h1 {
+                font-size: 28px;
+            }
+
+
+            .history-header h2 {
+                font-size: 21px;
+            }
+
+
+            .history-toolbar {
+                align-items: stretch;
+
+                flex-direction: column;
+            }
+
+
+            .filter-select,
+            .new-prediction-btn {
+                width: 100%;
+            }
+
+
+            .modal-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOP HEADER
+====================================================== -->
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-wheat-awn"></i>
+        </div>
+
+        <span class="brand-name">
+            CropYield
+        </span>
+
+    </div>
+
+
+    <div class="user-section">
+
+        <div class="welcome">
+
+            <div class="welcome-small">
+                Welcome back
+            </div>
+
+            <div
+                class="welcome-name"
+                id="userName">
+                User
+            </div>
+
+        </div>
+
+
+        <!-- FIXED: userAvatar now exists -->
+
+        <div
+            class="user-avatar"
+            id="userAvatar">
+            U
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     DASHBOARD
+====================================================== -->
+
+<div class="dashboard">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="menu-title">
+            Your Workspace
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <button
+            class="menu-item"
+            onclick="window.location.href='dashboard.html'">
+
+            <span class="menu-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </button>
+
+
+        <!-- PREDICT -->
+
+        <button
+            class="menu-item"
+            onclick="window.location.href='prediction.html'">
+
+            <span class="menu-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </span>
+
+            <span>
+                Predict Yield
+            </span>
+
+        </button>
+
+
+        <!-- ACTIVE -->
+
+        <button
+            class="menu-item active">
+
+            <span class="menu-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </span>
+
+            <span>
+                Prediction History
+            </span>
+
+        </button>
+
+
+        <!-- PROFILE -->
+
+        <button
+            class="menu-item"
+            onclick="window.location.href='profile.html'">
+
+            <span class="menu-icon">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <span>
+                Profile
+            </span>
+
+        </button>
+
+
+        <div class="menu-title main-menu">
+            Main Menu
+        </div>
+
+
+        <!-- ABOUT -->
+
+        <button
+            class="menu-item"
+            onclick="window.location.href='about.html'">
+
+            <span class="menu-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </span>
+
+            <span>
+                About Us
+            </span>
+
+        </button>
+
+
+        <!-- LOGOUT -->
+
+        <button
+            class="menu-item"
+            onclick="logoutUser()">
+
+            <span class="menu-icon">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </span>
+
+            <span>
+                Logout
+            </span>
+
+        </button>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main">
+
+
+        <div class="page-heading">
+
+            <div class="eyebrow">
+                Agriculture Intelligence
+            </div>
+
+            <h1>
+                Prediction History
+            </h1>
+
+            <p>
+                Review your previous crop yield predictions,
+                compare farming conditions and understand
+                the harvest outlook for each prediction.
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             HISTORY CARD
+        ================================================== -->
+
+        <div class="history-card">
+
+            <div class="farm-strip"></div>
+
+
+            <div class="history-inner">
+
+
+                <div class="history-header">
+
+                    <div class="header-left">
+
+                        <div class="header-icon">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Your Predictions
+                            </h2>
+
+                            <p>
+                                A record of the crop yield
+                                predictions generated by you.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="history-count"
+                        id="historyCount">
+
+                        0 PREDICTIONS
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STATS -->
+
+                <div class="history-stats">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🌾
+                        </div>
+
+                        <div>
+
+                            <div class="stat-label">
+                                Total Predictions
+                            </div>
+
+                            <div
+                                class="stat-value"
+                                id="totalPredictions">
+                                0
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            📈
+                        </div>
+
+                        <div>
+
+                            <div class="stat-label">
+                                Average Yield
+                            </div>
+
+                            <div
+                                class="stat-value"
+                                id="averageYield">
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🌱
+                        </div>
+
+                        <div>
+
+                            <div class="stat-label">
+                                Best Yield
+                            </div>
+
+                            <div
+                                class="stat-value"
+                                id="bestYield">
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ERROR -->
+
+                <div
+                    class="error-message"
+                    id="errorMessage">
+                </div>
+
+
+
+                <!-- TOOLBAR -->
+
+                <div class="history-toolbar">
+
+
+                    <div class="search-box">
+
+                        <span>🔎</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search by crop, state or season...">
+
+                    </div>
+
+
+                    <select
+                        class="filter-select"
+                        id="outlookFilter">
+
+                        <option value="all">
+                            All Outlooks
+                        </option>
+
+                        <option value="good">
+                            Good Harvest
+                        </option>
+
+                        <option value="moderate">
+                            Moderate Harvest
+                        </option>
+
+                        <option value="low">
+                            Low Harvest
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="new-prediction-btn"
+                        onclick="window.location.href='prediction.html'">
+
+                        + New Prediction
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div
+                    class="table-wrapper"
+                    id="tableWrapper">
+
+
+                    <div
+                        class="loading-state"
+                        id="loadingState">
+
+                        <div class="loading-spinner"></div>
+
+                        <p>
+                            Loading prediction history...
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="empty-state"
+                        id="emptyState">
+
+                        <div class="empty-icon">
+                            🌾
+                        </div>
+
+                        <h3>
+                            No predictions yet
+                        </h3>
+
+                        <p>
+                            Your crop yield predictions will
+                            appear here after you make your
+                            first prediction.
+                        </p>
+
+                        <button
+                            class="new-prediction-btn"
+                            onclick="window.location.href='prediction.html'">
+
+                            Make Your First Prediction
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="no-results"
+                        id="noResults">
+
+                        No predictions match your search.
+
+                    </div>
+
+
+                    <table
+                        class="history-table"
+                        id="historyTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Crop</th>
+                                <th>Year</th>
+                                <th>Season</th>
+                                <th>State</th>
+                                <th>Predicted Yield</th>
+                                <th>Harvest Outlook</th>
+                                <th>Date</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="historyBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL
+====================================================== -->
+
+<div
+    class="modal-overlay"
+    id="detailModal"
+    onclick="closeModal(event)">
+
+    <div
+        class="modal"
+        onclick="event.stopPropagation()">
+
+
+        <div class="modal-header">
+
+            <h3>
+                Prediction Details
+            </h3>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="modal-content">
+
+
+            <div class="modal-summary">
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Crop
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalCrop">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Crop Year
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalYear">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Growing Season
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalSeason">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        State
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalState">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Cultivation Area
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalArea">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Production
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalProduction">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Annual Rainfall
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalRainfall">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Fertilizer
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalFertilizer">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Pesticide
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalPesticide">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="modal-item">
+
+                    <div class="modal-label">
+                        Prediction Date
+                    </div>
+
+                    <div
+                        class="modal-value"
+                        id="modalDate">
+                        —
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="modal-yield">
+
+                <div class="modal-yield-label">
+                    Estimated Crop Yield
+                </div>
+
+                <div
+                    class="modal-yield-value"
+                    id="modalYield">
+                    —
+                </div>
+
+            </div>
+
+
+
+            <div class="modal-outlook">
+
+                <div class="modal-outlook-title">
+                    Harvest Outlook
+                </div>
+
+                <div
+                    class="modal-outlook-text"
+                    id="modalOutlook">
+                    —
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    /* =====================================================
+       LOGIN CHECK
+    ===================================================== */
+
+    const storedToken =
+        localStorage.getItem("cropYieldToken");
+
+    const storedUser =
+        localStorage.getItem("cropYieldUser");
+
+
+    if (!storedToken || !storedUser) {
+
+        window.location.href = "login.html";
+
+    }
+
+
+    /* =====================================================
+       DISPLAY USER
+    ===================================================== */
+
+    if (storedUser) {
+
+        try {
+
+            const user =
+                JSON.parse(storedUser);
+
+            const userName =
+                user.full_name ||
+                user.name ||
+                user.username ||
+                "User";
+
+
+            document
+                .getElementById("userName")
+                .textContent = userName;
+
+
+            /* FIXED USER AVATAR */
+
+            const avatar =
+                document.getElementById("userAvatar");
+
+
+            if (avatar) {
+
+                avatar.textContent =
+                    userName
+                        .charAt(0)
+                        .toUpperCase();
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Unable to read stored user:",
+                error
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       GLOBAL DATA
+    ===================================================== */
+
+    let predictionHistory = [];
+
+    let filteredHistory = [];
+
+
+    /* =====================================================
+       LOGOUT
+    ===================================================== */
+
+    function logoutUser() {
+
+        localStorage.removeItem(
+            "cropYieldToken"
+        );
+
+        localStorage.removeItem(
+            "cropYieldUser"
+        );
+
+        window.location.href =
+            "login.html";
+    }
+
+
+    /* =====================================================
+       HARVEST OUTLOOK
+    ===================================================== */
+
+    function getHarvestOutlook(predictedYield) {
+
+        const value =
+            Number(predictedYield);
+
+
+        if (value >= 70) {
+
+            return {
+
+                type: "good",
+
+                label: "Good Harvest",
+
+                description:
+                    "The predicted yield is relatively high compared with the yield distribution used by the model."
+
+            };
+
+        }
+
+
+        if (value >= 40) {
+
+            return {
+
+                type: "moderate",
+
+                label: "Moderate Harvest",
+
+                description:
+                    "The predicted yield falls within a moderate range compared with the yield distribution used by the model."
+
+            };
+
+        }
+
+
+        return {
+
+            type: "low",
+
+            label: "Low Harvest",
+
+            description:
+                "The predicted yield is relatively low compared with the yield distribution used by the model."
+
+        };
+
+    }
+
+
+    /* =====================================================
+       CROP ICON
+    ===================================================== */
+
+    function getCropIcon(crop) {
+
+        const icons = {
+
+            "Rice": "🌾",
+            "Wheat": "🌾",
+            "Maize": "🌽",
+            "Cotton": "🌿",
+            "Sugarcane": "🎋"
+
+        };
+
+
+        return icons[crop] || "🌱";
+
+    }
+
+
+    /* =====================================================
+       FORMAT DATE
+    ===================================================== */
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "—";
+        }
+
+
+        const date =
+            new Date(dateValue);
+
+
+        if (Number.isNaN(date.getTime())) {
+            return "—";
+        }
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       NORMALIZE API DATA
+    ===================================================== */
+
+    function normalizePrediction(item) {
+
+        return {
+
+            id:
+                item.id ??
+                item.prediction_id ??
+                item._id ??
+                null,
+
+            crop:
+                item.crop ??
+                item.Crop ??
+                "—",
+
+            crop_year:
+                item.crop_year ??
+                item.Crop_Year ??
+                item.year ??
+                "—",
+
+            season:
+                item.season ??
+                item.Season ??
+                "—",
+
+            state:
+                item.state ??
+                item.State ??
+                "—",
+
+            area:
+                item.area ??
+                item.Area ??
+                null,
+
+            production:
+                item.production ??
+                item.Production ??
+                null,
+
+            annual_rainfall:
+                item.annual_rainfall ??
+                item.Annual_Rainfall ??
+                item.rainfall ??
+                null,
+
+            fertilizer:
+                item.fertilizer ??
+                item.Fertilizer ??
+                null,
+
+            pesticide:
+                item.pesticide ??
+                item.Pesticide ??
+                null,
+
+            predicted_yield:
+                item.predicted_yield ??
+                item.predictedYield ??
+                item.yield ??
+                item.Yield ??
+                0,
+
+            created_at:
+                item.created_at ??
+                item.createdAt ??
+                item.prediction_date ??
+                item.created_date ??
+                item.date ??
+                null
+
+        };
+
+    }
+
+
+    /* =====================================================
+       FETCH HISTORY
+    ===================================================== */
+
+    async function fetchPredictionHistory() {
+
+        const token =
+            localStorage.getItem(
+                "cropYieldToken"
+            );
+
+
+        if (!token) {
+
+            window.location.href =
+                "login.html";
+
+            return;
+
+        }
+
+
+        showLoading();
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "http://localhost:3000/api/predictions/history",
+                    {
+                        method: "GET",
+
+                        headers: {
+                            "Authorization":
+                                `Bearer ${token}`,
+
+                            "Content-Type":
+                                "application/json"
+                        }
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "Prediction History Response:",
+                data
+            );
+
+
+            if (response.status === 401) {
+
+                localStorage.removeItem(
+                    "cropYieldToken"
+                );
+
+                localStorage.removeItem(
+                    "cropYieldUser"
+                );
+
+
+                showError(
+                    "Your login session has expired. Please login again."
+                );
+
+
+                setTimeout(() => {
+
+                    window.location.href =
+                        "login.html";
+
+                }, 1200);
+
+
+                return;
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message ||
+                    "Unable to fetch prediction history."
+                );
+
+            }
+
+
+            let historyData = [];
+
+
+            if (Array.isArray(data)) {
+
+                historyData = data;
+
+            }
+
+            else if (
+                data &&
+                Array.isArray(data.data)
+            ) {
+
+                historyData = data.data;
+
+            }
+
+            else if (
+                data &&
+                data.data &&
+                Array.isArray(
+                    data.data.predictions
+                )
+            ) {
+
+                historyData =
+                    data.data.predictions;
+
+            }
+
+            else if (
+                data &&
+                Array.isArray(
+                    data.predictions
+                )
+            ) {
+
+                historyData =
+                    data.predictions;
+
+            }
+
+
+            predictionHistory =
+                historyData.map(
+                    normalizePrediction
+                );
+
+
+            predictionHistory.sort(
+                (a, b) => {
+
+                    const dateA =
+                        new Date(
+                            a.created_at || 0
+                        );
+
+                    const dateB =
+                        new Date(
+                            b.created_at || 0
+                        );
+
+                    return dateB - dateA;
+
+                }
+            );
+
+
+            filteredHistory =
+                [...predictionHistory];
+
+
+            hideError();
+
+            renderHistory();
+
+            updateStats();
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "History error:",
+                error
+            );
+
+
+            showError(
+                error.message ||
+                "Unable to load prediction history."
+            );
+
+
+            showEmptyState();
+
+        }
+
+    }
+
+
+    /* =====================================================
+       RENDER HISTORY
+    ===================================================== */
+
+    function renderHistory() {
+
+        const tbody =
+            document.getElementById(
+                "historyBody"
+            );
+
+
+        const table =
+            document.getElementById(
+                "historyTable"
+            );
+
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+
+        const noResults =
+            document.getElementById(
+                "noResults"
+            );
+
+
+        const loading =
+            document.getElementById(
+                "loadingState"
+            );
+
+
+        loading.style.display =
+            "none";
+
+
+        tbody.innerHTML = "";
+
+
+        if (
+            predictionHistory.length === 0
+        ) {
+
+            table.style.display =
+                "none";
+
+            noResults.style.display =
+                "none";
+
+            emptyState.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+        if (
+            filteredHistory.length === 0
+        ) {
+
+            table.style.display =
+                "none";
+
+            noResults.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        table.style.display =
+            "table";
+
+        noResults.style.display =
+            "none";
+
+
+        filteredHistory.forEach(
+            (item, index) => {
+
+                const yieldValue =
+                    Number(
+                        item.predicted_yield
+                    );
+
+
+                const outlook =
+                    getHarvestOutlook(
+                        yieldValue
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="crop-cell">
+
+                            <div class="crop-icon">
+
+                                ${getCropIcon(item.crop)}
+
+                            </div>
+
+                            <div>
+
+                                <div class="crop-name">
+
+                                    ${escapeHTML(item.crop)}
+
+                                </div>
+
+                                <div class="crop-sub">
+
+                                    PREDICTION #${index + 1}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="info-main">
+
+                            ${escapeHTML(item.crop_year)}
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="info-main">
+
+                            ${escapeHTML(item.season)}
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="info-main">
+
+                            ${escapeHTML(item.state)}
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="yield-cell">
+
+                            ${
+                                Number.isFinite(
+                                    yieldValue
+                                )
+                                ? yieldValue.toFixed(2)
+                                : "—"
+                            }
+
+                            <span class="yield-small">
+                                yield
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="outlook-badge ${outlook.type}">
+
+                            ${outlook.label}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="info-main">
+
+                            ${formatDate(item.created_at)}
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <button
+                            class="view-btn"
+                            onclick="viewPrediction(${index})">
+
+                            View
+
+                        </button>
+
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(row);
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       UPDATE STATS
+    ===================================================== */
+
+    function updateStats() {
+
+        const total =
+            predictionHistory.length;
+
+
+        document
+            .getElementById(
+                "totalPredictions"
+            )
+            .textContent =
+            total;
+
+
+        document
+            .getElementById(
+                "historyCount"
+            )
+            .textContent =
+            `${total} PREDICTION${total === 1 ? "" : "S"}`;
+
+
+        if (total === 0) {
+
+            document
+                .getElementById(
+                    "averageYield"
+                )
+                .textContent =
+                "—";
+
+
+            document
+                .getElementById(
+                    "bestYield"
+                )
+                .textContent =
+                "—";
+
+            return;
+
+        }
+
+
+        const yields =
+            predictionHistory
+                .map(item =>
+                    Number(
+                        item.predicted_yield
+                    )
+                )
+                .filter(
+                    value =>
+                        Number.isFinite(value)
+                );
+
+
+        if (yields.length === 0) {
+
+            document
+                .getElementById(
+                    "averageYield"
+                )
+                .textContent =
+                "—";
+
+
+            document
+                .getElementById(
+                    "bestYield"
+                )
+                .textContent =
+                "—";
+
+            return;
+
+        }
+
+
+        const totalYield =
+            yields.reduce(
+                (sum, value) =>
+                    sum + value,
+                0
+            );
+
+
+        const average =
+            totalYield /
+            yields.length;
+
+
+        const best =
+            Math.max(...yields);
+
+
+        document
+            .getElementById(
+                "averageYield"
+            )
+            .textContent =
+            average.toFixed(2);
+
+
+        document
+            .getElementById(
+                "bestYield"
+            )
+            .textContent =
+            best.toFixed(2);
+
+    }
+
+
+    /* =====================================================
+       SEARCH + FILTER
+    ===================================================== */
+
+    function filterHistory() {
+
+        const search =
+            document
+                .getElementById(
+                    "searchInput"
+                )
+                .value
+                .toLowerCase()
+                .trim();
+
+
+        const outlookFilter =
+            document
+                .getElementById(
+                    "outlookFilter"
+                )
+                .value;
+
+
+        filteredHistory =
+            predictionHistory.filter(
+                item => {
+
+                    const searchableText = [
+
+                        item.crop,
+                        item.crop_year,
+                        item.season,
+                        item.state
+
+                    ]
+                        .join(" ")
+                        .toLowerCase();
+
+
+                    const matchesSearch =
+                        !search ||
+                        searchableText.includes(
+                            search
+                        );
+
+
+                    const yieldValue =
+                        Number(
+                            item.predicted_yield
+                        );
+
+
+                    const outlook =
+                        getHarvestOutlook(
+                            yieldValue
+                        );
+
+
+                    const matchesOutlook =
+                        outlookFilter === "all" ||
+                        outlook.type ===
+                            outlookFilter;
+
+
+                    return (
+                        matchesSearch &&
+                        matchesOutlook
+                    );
+
+                }
+            );
+
+
+        renderHistory();
+
+    }
+
+
+    /* =====================================================
+       VIEW PREDICTION
+    ===================================================== */
+
+    function viewPrediction(index) {
+
+        const item =
+            filteredHistory[index];
+
+
+        if (!item) {
+            return;
+        }
+
+
+        const yieldValue =
+            Number(
+                item.predicted_yield
+            );
+
+
+        const outlook =
+            getHarvestOutlook(
+                yieldValue
+            );
+
+
+        document.getElementById(
+            "modalCrop"
+        ).textContent =
+            item.crop;
+
+
+        document.getElementById(
+            "modalYear"
+        ).textContent =
+            item.crop_year;
+
+
+        document.getElementById(
+            "modalSeason"
+        ).textContent =
+            item.season;
+
+
+        document.getElementById(
+            "modalState"
+        ).textContent =
+            item.state;
+
+
+        document.getElementById(
+            "modalArea"
+        ).textContent =
+            formatValue(
+                item.area,
+                "ha"
+            );
+
+
+        document.getElementById(
+            "modalProduction"
+        ).textContent =
+            formatValue(
+                item.production,
+                "tonnes"
+            );
+
+
+        document.getElementById(
+            "modalRainfall"
+        ).textContent =
+            formatValue(
+                item.annual_rainfall,
+                "mm"
+            );
+
+
+        document.getElementById(
+            "modalFertilizer"
+        ).textContent =
+            formatValue(
+                item.fertilizer,
+                "kg"
+            );
+
+
+        document.getElementById(
+            "modalPesticide"
+        ).textContent =
+            formatValue(
+                item.pesticide,
+                "kg"
+            );
+
+
+        document.getElementById(
+            "modalDate"
+        ).textContent =
+            formatDate(
+                item.created_at
+            );
+
+
+        document.getElementById(
+            "modalYield"
+        ).textContent =
+            Number.isFinite(
+                yieldValue
+            )
+            ? yieldValue.toFixed(2)
+            : "—";
+
+
+        document.getElementById(
+            "modalOutlook"
+        ).textContent =
+            `${outlook.label}: ${outlook.description}`;
+
+
+        document
+            .getElementById(
+                "detailModal"
+            )
+            .classList.add(
+                "show"
+            );
+
+    }
+
+
+    /* =====================================================
+       CLOSE MODAL
+    ===================================================== */
+
+    function closeModal(event) {
+
+        if (
+            !event ||
+            event.target.id ===
+                "detailModal"
+        ) {
+
+            document
+                .getElementById(
+                    "detailModal"
+                )
+                .classList.remove(
+                    "show"
+                );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       FORMAT VALUE
+    ===================================================== */
+
+    function formatValue(value, unit) {
+
+        if (
+            value === null ||
+            value === undefined ||
+            value === ""
+        ) {
+
+            return "—";
+
+        }
+
+
+        const number =
+            Number(value);
+
+
+        if (
+            Number.isFinite(number)
+        ) {
+
+            return `${number.toLocaleString("en-IN")} ${unit}`;
+
+        }
+
+
+        return `${value} ${unit}`;
+
+    }
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ===================================================== */
+
+    function escapeHTML(value) {
+
+        if (
+            value === null ||
+            value === undefined
+        ) {
+
+            return "";
+
+        }
+
+
+        return String(value)
+
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+
+            .replace(
+                /</g,
+                "&lt;"
+            )
+
+            .replace(
+                />/g,
+                "&gt;"
+            )
+
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+
+    }
+
+
+    /* =====================================================
+       LOADING
+    ===================================================== */
+
+    function showLoading() {
+
+        document
+            .getElementById(
+                "loadingState"
+            )
+            .style.display =
+            "block";
+
+
+        document
+            .getElementById(
+                "historyTable"
+            )
+            .style.display =
+            "none";
+
+
+        document
+            .getElementById(
+                "emptyState"
+            )
+            .style.display =
+            "none";
+
+
+        document
+            .getElementById(
+                "noResults"
+            )
+            .style.display =
+            "none";
+
+    }
+
+
+    /* =====================================================
+       EMPTY
+    ===================================================== */
+
+    function showEmptyState() {
+
+        document
+            .getElementById(
+                "loadingState"
+            )
+            .style.display =
+            "none";
+
+
+        document
+            .getElementById(
+                "historyTable"
+            )
+            .style.display =
+            "none";
+
+
+        document
+            .getElementById(
+                "emptyState"
+            )
+            .style.display =
+            "block";
+
+    }
+
+
+    /* =====================================================
+       ERROR
+    ===================================================== */
+
+    function showError(message) {
+
+        const errorBox =
+            document.getElementById(
+                "errorMessage"
+            );
+
+
+        errorBox.textContent =
+            message;
+
+
+        errorBox.style.display =
+            "block";
+
+    }
+
+
+    /* =====================================================
+       HIDE ERROR
+    ===================================================== */
+
+    function hideError() {
+
+        document
+            .getElementById(
+                "errorMessage"
+            )
+            .style.display =
+            "none";
+
+    }
+
+
+    /* =====================================================
+       ESC KEY
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeModal();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       SEARCH
+    ===================================================== */
+
+    document
+        .getElementById(
+            "searchInput"
+        )
+        .addEventListener(
+            "input",
+            filterHistory
+        );
+
+
+    /* =====================================================
+       FILTER
+    ===================================================== */
+
+    document
+        .getElementById(
+            "outlookFilter"
+        )
+        .addEventListener(
+            "change",
+            filterHistory
+        );
+
+
+    /* =====================================================
+       LOAD HISTORY
+    ===================================================== */
+
+    fetchPredictionHistory();
+
+</script>
+
+
+</body>
+
+</html>
